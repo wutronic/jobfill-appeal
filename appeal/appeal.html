@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://*.supabase.co; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Ask for a review · JobFill</title>
+  <link rel="stylesheet" href="appeal.css">
+</head>
+<body>
+  <main>
+    <header>
+      <svg class="logo" viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6061f0"/><stop offset="1" stop-color="#4f47e5"/></linearGradient></defs><rect width="128" height="128" rx="30" fill="url(#g)"/><g stroke="#fff" stroke-width="12" stroke-linecap="round"><path d="M32 38h56"/><path d="M32 60h40"/><path d="M32 82h20"/></g><path d="M66 82l14 14 26-30" fill="none" stroke="#a7f3d0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>JobFill</span>
+    </header>
+
+    <h1>Is your company marked <span class="sus">Suspicious</span> in JobFill?</h1>
+    <p>JobFill is a browser extension for job seekers. When its users report a job on LinkedIn, they can also flag the company. Once people on two or more different networks flag a company, JobFill shows a “Suspicious” label on its jobs.</p>
+    <p>If that’s wrong, tell us below. A person reads every request. While yours is open, the label says “Under review”. If we agree, the label comes off.</p>
+
+    <form id="form" novalidate>
+      <label>Company name
+        <input id="company" name="company" required minlength="2" maxlength="100" autocomplete="organization">
+      </label>
+      <label>Your work email
+        <input id="email" name="email" type="email" required maxlength="200" autocomplete="email" placeholder="you@company.com">
+        <small>So we can reply. Used only for this request.</small>
+      </label>
+      <label>What should we know?
+        <textarea id="message" name="message" required minlength="10" maxlength="2000" rows="6" placeholder="For example: we are a registered staffing agency, here is our website and our LinkedIn page."></textarea>
+        <small><span id="count">0</span> / 2000</small>
+      </label>
+      <label class="check"><input id="confirm" type="checkbox" required> I work for or represent this company.</label>
+      <p id="error" class="error" role="alert" hidden></p>
+      <button id="send" type="submit">Send request</button>
+    </form>
+
+    <div id="pending" class="pending" role="status" hidden>
+      <div class="msg">Sending in <b id="left">10</b> s</div>
+      <small>Changed your mind? Nothing is sent until then.</small>
+      <button id="undo" type="button">Undo</button>
+      <div class="bar"></div>
+    </div>
+
+    <div id="done" class="done" role="status" hidden></div>
+
+    <p class="fine">We keep your email and message only to review this request. JobFill doesn’t sell or share them.</p>
+  </main>
+  <script src="../shared-config.js"></script>
+  <script src="appeal.js"></script>
+</body>
+</html>
