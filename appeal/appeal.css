@@ -16,7 +16,9 @@ input, textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line)
 input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
 textarea { resize: vertical; }
 .check { display: flex; align-items: center; gap: 10px; font-weight: 500; }
-.check input { width: 20px; height: 20px; accent-color: var(--accent); }
+.check { align-items: flex-start; }
+.check input { width: 20px; height: 20px; flex: none; margin-top: 3px; accent-color: var(--accent); }
+.check a, .fine a { color: var(--accent); }
 button { border: 0; border-radius: 10px; padding: 14px 18px; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; color: #fff; background: linear-gradient(180deg, #6667f2, #514ae6); }
 button:hover { filter: brightness(1.08); }
 button:disabled { opacity: .6; cursor: default; }
